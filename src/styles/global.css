@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* App Container */
+#root {
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Toolbar Styling */
+.toolbar-container {
+  background: #ffffff;
+  padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toolbar-title {
+  margin: 0 0 12px 0;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.toolbar-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ReactFlow Canvas Styling */
+.react-flow {
+  background: #f8fafc;
+}
+
+.react-flow__background {
+  opacity: 0.2;
+}
+
+.react-flow__controls {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.react-flow__controls-button:hover {
+  background: #edf2f7;
+}
+
+.react-flow__minimap {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+/* Handle Styling */
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.react-flow__handle:hover {
+  width: 14px;
+  height: 14px;
+  background: #2563eb;
+}
+
+.react-flow__handle-connecting {
+  background: #f56565;
+}
+
+.react-flow__handle-valid {
+  background: #48bb78;
+}
+
+/* Edge Styling */
+.react-flow__edge-path {
+  stroke: #3b82f6;
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #2563eb;
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+/* ReactFlow Wrapper */
+.reactflow-wrapper {
+  width: 100%;
+  height: calc(100vh - 200px);
+  min-height: 500px;
+}
+
+/* Draggable Node Styling */
+.draggable-node {
+  cursor: grab;
+  min-width: 90px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: #fbfbfb;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  border: 1px solid #334155;
+}
+
+.draggable-node:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.draggable-node.customInput:hover {
+  border: 2px solid #009ee7af;
+}
+
+.draggable-node.customOutput:hover {
+  border: 2px solid #8b5cf6b3;
+}
+
+.draggable-node.llm:hover {
+  border: 2px solid #3b83f6ad;
+}
+
+.draggable-node.text:hover {
+  border: 2px solid #10b981b0;
+}
+
+.draggable-node.transform:hover {
+  border: 2px solid #06b6d4b0;
+}
+
+.draggable-node.filter:hover {
+  border: 2px solid #f59e0bb0;
+}
+
+.draggable-node.merge:hover {
+  border: 2px solid #ec4899b0;
+}
+
+.draggable-node.split:hover {
+  border: 2px solid #14b8a6b0;
+}
+
+.draggable-node.condition:hover {
+  border: 2px solid #6366f1b0;
+}
+
+.draggable-node:active {
+  cursor: grabbing;
+  transform: translateY(0);
+}
+
+.draggable-node-label {
+  color: #202020;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Submit Button Styling */
+.submit-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.submit-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #2563eb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
